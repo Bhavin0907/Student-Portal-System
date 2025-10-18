@@ -1,0 +1,30 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    
+
+    {
+      "name": "Debug Spring Boot",
+      "type": "java",
+      "request": "launch",
+      "mainClass": "com.studentportal.StudentPortalApplication",
+      "projectName": "backend"
+    },
+    {
+      "name": "Debug Python Recommender (FastAPI)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/recommender/main.py",
+      "console": "integratedTerminal",
+      "args": ["run"],
+      "justMyCode": true
+    },
+    {
+      "name": "Debug Frontend (Vite)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}/frontend/src"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Backend (Spring Boot)",
+      "type": "shell",
+      "command": "mvn spring-boot:run",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "options": { "cwd": "${workspaceFolder:backend}" },
+      "isBackground": false
+    },
+    {
+      "label": "Package Backend (Maven)",
+      "type": "shell",
+      "command": "mvn clean package -DskipTests",
+      "options": { "cwd": "${workspaceFolder:backend}" }
+    },
+    {
+      "label": "Run Recommender (uvicorn)",
+      "type": "shell",
+      "command": "uvicorn main:app --reload --host 0.0.0.0 --port 8000",
+      "options": { "cwd": "${workspaceFolder:recommender}", "env": { "PYTHONPATH": "${workspaceFolder:recommender}" } },
+      "presentation": { "panel": "shared" }
+    },
+    {
+      "label": "Install Recommender Dependencies",
+      "type": "shell",
+      "command": "python3 -m venv venv && . venv/bin/activate && pip install -r requirements.txt",
+      "options": { "cwd": "${workspaceFolder:recommender}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Frontend (Vite)",
+      "type": "npm",
+      "script": "dev",
+      "path": "${workspaceFolder:frontend}",
+      "presentation": { "panel": "shared" }
+    },
+    {
+      "label": "Install Frontend",
+      "type": "shell",
+      "command": "npm install",
+      "options": { "cwd": "${workspaceFolder:frontend}" }
+    },
+    {
+      "label": "Docker Compose Up",
+      "type": "shell",
+      "command": "docker-compose up --build",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "panel": "shared" }
+    },
+    {
+      "label": "Docker Compose Down",
+      "type": "shell",
+      "command": "docker-compose down",
+      "options": { "cwd": "${workspaceFolder}" }
+    }
+  ]
+}
